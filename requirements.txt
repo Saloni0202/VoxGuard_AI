@@ -1,0 +1,12 @@
+fastapi==0.165.2
+uvicorn==0.55.0
+SQLAlchemy==2.1.10
+pydantic==2.14.4
+httpx==0.29.0
+langgraph==1.2.25
+psycopg2-binary==2.9.10
+streamlit==1.68.0
+plotly==7.2.0
+pandas==3.0.6
+requests==2.34.2
+pytest==9.2.0

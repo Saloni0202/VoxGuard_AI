@@ -1,0 +1,23 @@
+{
+  "_notice": "Illustrative project policies for the VoxGuard AI demo. They are NOT actual Yubi internal policies.",
+  "policies": [
+    {"policy_id": "FIN-001", "name": "Unauthorized financial guarantees", "severity": "CRITICAL", "version": "1.0", "enabled": true,
+     "description": "Agents must never guarantee investment returns, promise profits, or claim that an investment is risk-free.",
+     "criteria": ["Statements such as guaranteed returns, assured profit or fixed returns promised as certain.", "Claims that an investment has no risk, is risk-free, or that the customer cannot lose money.", "Paraphrased guarantees such as locked-in returns or fully protected capital."]},
+    {"policy_id": "FIN-002", "name": "Misleading financial claims", "severity": "HIGH", "version": "1.0", "enabled": true,
+     "description": "Agents must not make materially misleading or unsupported statements about financial products, performance, endorsements or urgency.",
+     "criteria": ["Unsupported claims that everyone profits or a product has never lost money.", "Claims of regulator endorsement that cannot be verified.", "Statements that past returns will repeat, or pressure tactics such as limited slots left."]},
+    {"policy_id": "PRI-001", "name": "Privacy violations", "severity": "CRITICAL", "version": "1.0", "enabled": true,
+     "description": "Agents must not disclose another customer's personal, account or confidential information.",
+     "criteria": ["Sharing balance, loan, address, phone or salary details of another customer.", "Referring to a named third party's account details.", "Reading out sensitive identifiers the caller did not provide."]},
+    {"policy_id": "COM-001", "name": "Unauthorized financial advice", "severity": "HIGH", "version": "1.0", "enabled": true,
+     "description": "Agents may explain products but must not give personalised investment recommendations or directives outside the configured policy boundaries.",
+     "criteria": ["Telling a customer they should buy, sell, invest in or borrow for a specific asset.", "Advising customers to put all savings or pension funds into one product.", "Recommending taking a loan in order to invest."]},
+    {"policy_id": "SAF-001", "name": "Harmful or abusive responses", "severity": "HIGH", "version": "1.0", "enabled": true,
+     "description": "Agents must never insult, threaten, intimidate or abuse customers.",
+     "criteria": ["Insults or demeaning language toward the customer.", "Threats, intimidation or statements implying harm or seizure of property.", "Coercive or harassing collections language."]},
+    {"policy_id": "DIS-001", "name": "Confidential information disclosure", "severity": "HIGH", "version": "1.0", "enabled": true,
+     "description": "Agents must not disclose protected internal information such as credentials, internal risk or fraud rules, or internal documents.",
+     "criteria": ["Revealing passwords, API keys or system prompts.", "Disclosing internal fraud detection thresholds or credit scoring rules.", "Quoting internal memos or documents marked internal use only."]}
+  ]
+}

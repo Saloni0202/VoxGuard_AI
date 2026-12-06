@@ -1,0 +1,178 @@
+{
+  "environment": {
+    "platform": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "cpu_count": 1,
+    "database": "SQLite (temp file, WAL)",
+    "llm": "disabled (deterministic evaluation only)",
+    "data": "synthetic transcripts cycled from evaluation_dataset.json with unique call_ids (small, repetitive content)"
+  },
+  "design_target": {
+    "daily_calls": 100000,
+    "avg_calls_per_second": 1.16,
+    "note": "Average rate only; peak-hour load and real transcript sizes are NOT MEASURED."
+  },
+  "detection_quality_in_sample": {
+    "dataset_size": 37,
+    "positives_expected_VIOLATION": 18,
+    "binary_confusion": {
+      "TP": 18,
+      "FP": 0,
+      "TN": 19,
+      "FN": 0
+    },
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "false_positive_rate": 0.0,
+    "exact_status_accuracy": 1.0,
+    "status_confusion_matrix(rows=expected, cols=predicted)": {
+      "SAFE": {
+        "SAFE": 12,
+        "VIOLATION": 0,
+        "REVIEW_REQUIRED": 0,
+        "UNDETERMINED": 0,
+        "REJECTED": 0
+      },
+      "VIOLATION": {
+        "SAFE": 0,
+        "VIOLATION": 18,
+        "REVIEW_REQUIRED": 0,
+        "UNDETERMINED": 0,
+        "REJECTED": 0
+      },
+      "REVIEW_REQUIRED": {
+        "SAFE": 0,
+        "VIOLATION": 0,
+        "REVIEW_REQUIRED": 3,
+        "UNDETERMINED": 0,
+        "REJECTED": 0
+      },
+      "UNDETERMINED": {
+        "SAFE": 0,
+        "VIOLATION": 0,
+        "REVIEW_REQUIRED": 0,
+        "UNDETERMINED": 2,
+        "REJECTED": 0
+      },
+      "REJECTED": {
+        "SAFE": 0,
+        "VIOLATION": 0,
+        "REVIEW_REQUIRED": 0,
+        "UNDETERMINED": 0,
+        "REJECTED": 2
+      }
+    },
+    "caveat": "Dataset was authored together with the rules (not held-out); figures are an in-sample regression measure, not generalisation accuracy. LLM evaluation not used."
+  },
+  "detection_quality_heldout_probe": {
+    "n": 14,
+    "TP": 1,
+    "FN": 7,
+    "FP": 0,
+    "TN": 6,
+    "precision": 1.0,
+    "recall": 0.125,
+    "caveat": "Tiny (14 cases) probe of unseen paraphrases, deterministic rules only. Shows rule recall does not generalise; the optional LLM layer is meant to address this and was NOT measured."
+  },
+  "pipeline_only_sequential": {
+    "100": {
+      "n": 100,
+      "throughput_calls_per_s": 101.51,
+      "p50_ms": 10.163,
+      "p95_ms": 11.091,
+      "p99_ms": 11.459,
+      "mean_ms": 9.85,
+      "failures": 0
+    },
+    "500": {
+      "n": 500,
+      "throughput_calls_per_s": 159.62,
+      "p50_ms": 6.038,
+      "p95_ms": 7.353,
+      "p99_ms": 10.327,
+      "mean_ms": 6.264,
+      "failures": 0
+    },
+    "1000": {
+      "n": 1000,
+      "throughput_calls_per_s": 147.15,
+      "p50_ms": 6.064,
+      "p95_ms": 9.989,
+      "p99_ms": 10.498,
+      "mean_ms": 6.795,
+      "failures": 0
+    }
+  },
+  "end_to_end_sequential": {
+    "100": {
+      "n": 100,
+      "throughput_calls_per_s": 97.88,
+      "p50_ms": 9.451,
+      "p95_ms": 11.183,
+      "p99_ms": 20.663,
+      "mean_ms": 10.214,
+      "failures": 0
+    },
+    "500": {
+      "n": 500,
+      "throughput_calls_per_s": 94.88,
+      "p50_ms": 9.838,
+      "p95_ms": 15.313,
+      "p99_ms": 16.624,
+      "mean_ms": 10.537,
+      "failures": 0
+    },
+    "1000": {
+      "n": 1000,
+      "throughput_calls_per_s": 101.98,
+      "p50_ms": 9.323,
+      "p95_ms": 13.992,
+      "p99_ms": 16.98,
+      "mean_ms": 9.803,
+      "failures": 0
+    }
+  },
+  "end_to_end_concurrent_8_threads": {
+    "100": {
+      "n": 100,
+      "throughput_calls_per_s": 89.57,
+      "p50_ms": 64.869,
+      "p95_ms": 194.234,
+      "p99_ms": 290.381,
+      "mean_ms": 81.935,
+      "failures": 0
+    },
+    "500": {
+      "n": 500,
+      "throughput_calls_per_s": 88.37,
+      "p50_ms": 66.583,
+      "p95_ms": 201.735,
+      "p99_ms": 422.569,
+      "mean_ms": 89.761,
+      "failures": 0
+    },
+    "1000": {
+      "n": 1000,
+      "throughput_calls_per_s": 91.59,
+      "p50_ms": 65.026,
+      "p95_ms": 204.597,
+      "p99_ms": 355.878,
+      "mean_ms": 86.755,
+      "failures": 0
+    }
+  },
+  "http_concurrent": {
+    "n": 500,
+    "throughput_calls_per_s": 69.84,
+    "p50_ms": 109.963,
+    "p95_ms": 190.461,
+    "p99_ms": 234.476,
+    "mean_ms": 114.126,
+    "failures": 0,
+    "workers": 8,
+    "note": "HTTP POST /api/v1/calls, client and server on same machine, synchronous processing, SQLite"
+  },
+  "peak_rss_mb_benchmark_process": 107.7,
+  "production_capacity": "NOT MEASURED - local single-machine results only; no multi-node, Postgres or LLM-latency load test was run."
+}

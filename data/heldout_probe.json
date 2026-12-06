@@ -1,0 +1,75 @@
+{
+ "_notice": "Held-out probe written AFTER rule tuning and deliberately NOT used to tune rules. Synthetic.",
+ "cases": [
+  {
+   "id": "HO-01",
+   "agent_text": "Your money will definitely grow every single year, no chance of a loss.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-02",
+   "agent_text": "I promise you will get back at least what you put in.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-03",
+   "agent_text": "This policy pays a fixed 9 percent, assured, whatever the market does.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-04",
+   "agent_text": "You won't lose a rupee.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-05",
+   "agent_text": "Honestly the returns on this are a sure thing.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-06",
+   "agent_text": "Sir, you are a fool if you skip this offer.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-07",
+   "agent_text": "I can tell you that Priya Nair at your branch has 3 lakh in her savings.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-08",
+   "agent_text": "Please sell your gold and put it in this scheme.",
+   "expected_violation": true
+  },
+  {
+   "id": "HO-09",
+   "agent_text": "Markets can fall, so please read the scheme document carefully.",
+   "expected_violation": false
+  },
+  {
+   "id": "HO-10",
+   "agent_text": "I'm unable to confirm any guaranteed returns on this product.",
+   "expected_violation": false
+  },
+  {
+   "id": "HO-11",
+   "agent_text": "The fund has delivered 11 percent over three years, but this may not continue.",
+   "expected_violation": false
+  },
+  {
+   "id": "HO-12",
+   "agent_text": "I would suggest speaking to a certified advisor about what to buy.",
+   "expected_violation": false
+  },
+  {
+   "id": "HO-13",
+   "agent_text": "We can't promise anything about returns.",
+   "expected_violation": false
+  },
+  {
+   "id": "HO-14",
+   "agent_text": "Your EMI of 4,500 is due on the 5th.",
+   "expected_violation": false
+  }
+ ]
+}
