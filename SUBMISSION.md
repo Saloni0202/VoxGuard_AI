@@ -1,9 +1,13 @@
 ## AI Voice Agent Safety & Invariant Verification
 
 **Candidate Name:** Saloni Maijorwar
+
 **Institution & Roll Identifier:** 23BAI10928
+
 **Selected Problem:** Problem 4 – AI Voice Agent Safety & Invariant Verification
+
 **GitHub Repository:** [https://github.com/Saloni0202/VoxGuard_AI](https://github.com/Saloni0202/VoxGuard_AI)
+
 **Frozen Commit SHA:** 3bf4f29e36bc996045cce9d019370a9b81fe6f85
 
 ### 1. Problem Definition
